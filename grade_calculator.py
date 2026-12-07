@@ -3,7 +3,18 @@
 
 def calculate_average(scores):
     """Return the arithmetic mean of a non-empty list of scores."""
+    if not scores:
+        raise ValueError("At least one score is required.")
+    for score in scores:
+        validate_score(score)
     return sum(scores) / len(scores)
+
+
+def validate_score(score):
+    """Ensure a score is within the accepted range."""
+    if not 0 <= score <= 100:
+        raise ValueError("Score must be between 0 and 100.")
+    return score
 
 
 def letter_grade(average):
@@ -19,14 +30,23 @@ def letter_grade(average):
     return "F"
 
 
+def prompt_for_score(number):
+    """Keep prompting until the user enters a valid numeric score."""
+    while True:
+        try:
+            score = float(input(f"Score {number}: "))
+            return validate_score(score)
+        except ValueError as error:
+            print(f"Invalid input: {error}")
+
+
 def main():
     print("Student Grade Calculator")
     name = input("Student name: ").strip()
     scores = []
 
     for number in range(1, 4):
-        score = float(input(f"Score {number}: "))
-        scores.append(score)
+        scores.append(prompt_for_score(number))
 
     average = calculate_average(scores)
     print(f"\n{name}'s average score is {average:.2f}")
